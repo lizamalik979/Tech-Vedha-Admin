@@ -10,7 +10,7 @@ type Path = (string | number)[];
 
 /** Public address of the Hostinger media folder (HOSTINGER_MEDIA_URL; NEXT_PUBLIC_ so the browser can use it). */
 const MEDIA_URL = (
-  process.env.NEXT_PUBLIC_HOSTINGER_MEDIA_URL || "https://navajowhite-octopus-630288.hostingersite.com/tech-vedha/media"
+  process.env.NEXT_PUBLIC_HOSTINGER_MEDIA_URL || "https://knightly-springgreen-llama-32.hostingersite.com/tech-vedha/media"
 ).replace(/\/+$/, "");
 const DIR = `${MEDIA_URL}/drawing-previews`;
 const SERVICE_SCENES = ["marketing", "apps", "cad", "software"];

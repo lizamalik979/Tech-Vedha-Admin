@@ -17,6 +17,8 @@
     "sync:defaults": "tsx scripts/sync-frontend-defaults.ts",
     "upload:frontend-media": "tsx scripts/upload-frontend-media.ts",
     "upload:drawing-previews": "tsx scripts/upload-drawing-previews.ts",
+    "migrate:ftp": "tsx scripts/migrate-ftp.ts",
+    "migrate:db": "tsx scripts/migrate-db.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage"

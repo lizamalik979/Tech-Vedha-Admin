@@ -112,7 +112,7 @@ async function connectToHostinger(client: ftp.Client): Promise<void> {
   await client.useDefaultSettings();
 }
 
-async function withClient<T>(run: (client: ftp.Client) => Promise<T>): Promise<T> {
+export async function withClient<T>(run: (client: ftp.Client) => Promise<T>): Promise<T> {
   const client = new ftp.Client();
   try {
     await connectToHostinger(client);

@@ -74,7 +74,7 @@ Web only, optional: NEXT_PUBLIC_CONTACT_EMAIL, NEXT_PUBLIC_CONTACT_PHONE, NEXT_P
 | `REVALIDATE_SECRET` | both | same random value | same random value (`openssl rand -hex 32`), new for prod |
 | `ADMIN_API_URL` | web | `http://localhost:3000` (default) | `https://<admin project>.vercel.app` |
 | `SITE_URL` | web | unset → `http://localhost:3002` | unset → Vercel production domain (automatic); set for a custom domain |
-| `MEDIA_HOSTNAMES` | web | `navajowhite-octopus-630288.hostingersite.com` | host of `HOSTINGER_MEDIA_URL` |
+| `MEDIA_HOSTNAMES` | web | `knightly-springgreen-llama-32.hostingersite.com` | host of `HOSTINGER_MEDIA_URL` |
 | `FRONTEND_URL` | admin | `http://localhost:3002` | `https://<website project>.vercel.app` |
 | `NEXT_PUBLIC_FRONTEND_URL` | admin | optional, defaults to `FRONTEND_URL` | optional, defaults to `FRONTEND_URL` (inlined at build) |
 | `PRODUCTION_URL` | admin | optional, defaults to `FRONTEND_URL` | optional, defaults to `FRONTEND_URL` |
