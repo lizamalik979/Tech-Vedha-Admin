@@ -124,7 +124,7 @@ export default function MediaLibrary() {
         return (
           <div className="text-center text-brand-link text-xl">
             <span className="text-5xl block mb-2">📄</span>
-            <a href={asset.secure_url} target="_blank" className="underline">
+            <a href={asset.secure_url} target="_blank" rel="noopener noreferrer" className="underline">
               Open Document
             </a>
           </div>
@@ -134,7 +134,7 @@ export default function MediaLibrary() {
         return (
           <div className="text-center text-foreground-light text-xl">
             <span className="text-5xl block mb-2">📁</span>
-            <a href={asset.secure_url} target="_blank" className="underline">
+            <a href={asset.secure_url} target="_blank" rel="noopener noreferrer" className="underline">
               Download File
             </a>
           </div>
