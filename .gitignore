@@ -65,3 +65,6 @@ coverage/
 # Playwright
 /test-results/
 /playwright-report/
+
+# Hostinger production env (secrets)
+*hostinger.md
