@@ -32,7 +32,6 @@ export default function LoginPage() {
       toast.info("You were signed out due to inactivity. Please log in again.", {
         id: "session-timeout",
         duration: 6000,
-        className: "!bg-transparent !text-foreground",
       });
       window.history.replaceState(null, "", "/login");
     }
@@ -51,7 +50,6 @@ export default function LoginPage() {
     setLoading(true);
 
     const loadingToastId = toast.loading("Logging in...", {
-      className: "!bg-transparent !text-foreground",
     });
 
     try {
@@ -69,7 +67,6 @@ export default function LoginPage() {
         toast.success("Login Successful", {
           closeButton: true,
           duration: 2000,
-          className: "!bg-transparent !text-foreground",
         });
 
         setTimeout(() => {
@@ -81,7 +78,6 @@ export default function LoginPage() {
 
         toast.error(data.message || "Login failed", {
           duration: 4000,
-          className: "!bg-transparent !text-foreground",
         });
       }
     } catch (error) {
@@ -91,7 +87,6 @@ export default function LoginPage() {
       
       toast.error("Something went wrong. Please try again.", {
         duration: 4000,
-        className: "!bg-transparent !text-foreground",
       });
     } finally {
       setLoading(false);

@@ -182,14 +182,12 @@ function LeadsPageContent() {
       } else {
         toast.error(data.message || "Failed to fetch leads", {
           closeButton: true,
-          className: "!bg-transparent !text-foreground",
         });
       }
     } catch (error) {
       console.error("Error fetching leads:", error);
       toast.error("Failed to load leads", {
         closeButton: true,
-        className: "!bg-transparent !text-foreground",
       });
     } finally {
       setLoading(false);
@@ -377,7 +375,6 @@ function LeadsPageContent() {
     toast.warning("Are you sure you want to delete this lead?", {
       description: "This action cannot be undone.",
       duration: 6000,
-      className: "!bg-transparent !text-foreground",
       closeButton: true,
       action: {
         label: "Delete",
@@ -385,7 +382,6 @@ function LeadsPageContent() {
           try {
             const loadingToastId = toast.loading("Deleting lead...", {
               closeButton: true,
-              className: "!bg-transparent !text-foreground",
             });
 
             const res = await fetch(`/api/lead/${leadId}`, {
@@ -397,20 +393,17 @@ function LeadsPageContent() {
             if (res.ok) {
               toast.success("Lead deleted successfully!", {
                 closeButton: true,
-                className: "!bg-transparent !text-foreground",
               });
               fetchLeads(); // Refresh the list
             } else {
               const data = await res.json();
               toast.error(data.message || "Failed to delete lead", {
                 closeButton: true,
-                className: "!bg-transparent !text-foreground",
               });
             }
           } catch {
             toast.error("Failed to delete lead", {
               closeButton: true,
-              className: "!bg-transparent !text-foreground",
             });
           }
         },

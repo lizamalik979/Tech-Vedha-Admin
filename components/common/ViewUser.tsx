@@ -76,7 +76,6 @@ export default function ViewUser({ user, onRoleUpdate, onDeleteRequest }: ViewUs
     if (!selectedRole || selectedRole === displayedUser.roleId) {
       toast.info("Role is already set to this value", {
         closeButton: true,
-        className: "!bg-transparent !text-foreground",
       });
       return;
     }
@@ -84,7 +83,6 @@ export default function ViewUser({ user, onRoleUpdate, onDeleteRequest }: ViewUs
     setIsUpdating(true);
     const loadingToastId = toast.loading("Updating user role...", {
       closeButton: true,
-      className: "!bg-transparent !text-foreground",
     });
 
     try {
@@ -96,7 +94,6 @@ export default function ViewUser({ user, onRoleUpdate, onDeleteRequest }: ViewUs
       if (response.success && response.user) {
         toast.success("User role updated successfully!", {
           closeButton: true,
-          className: "!bg-transparent !text-foreground",
         });
 
         // Update local displayed user immediately
@@ -111,7 +108,6 @@ export default function ViewUser({ user, onRoleUpdate, onDeleteRequest }: ViewUs
       } else {
         toast.error(response.message || "Failed to update user role", {
           closeButton: true,
-          className: "!bg-transparent !text-foreground",
         });
         setSelectedRole(displayedUser.roleId ?? "");
       }
@@ -120,7 +116,6 @@ export default function ViewUser({ user, onRoleUpdate, onDeleteRequest }: ViewUs
       const errorMessage = getErrorMessage(error) || "Failed to update user role";
       toast.error(errorMessage, {
         closeButton: true,
-        className: "!bg-transparent !text-foreground",
       });
       setSelectedRole(displayedUser.roleId ?? "");
     } finally {

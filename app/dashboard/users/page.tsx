@@ -208,7 +208,6 @@ export default function UsersPage() {
       } else {
         toast.error(data.message || "Failed to fetch users", {
           closeButton: true,
-          className: "!bg-transparent !text-foreground",
         });
       }
     } catch (error) {
@@ -216,7 +215,6 @@ export default function UsersPage() {
       console.error("Error fetching users:", error);
       toast.error("Failed to load users", {
         closeButton: true,
-        className: "!bg-transparent !text-foreground",
       });
     } finally {
       if (requestId === fetchRequest.current) setLoading(false);
@@ -237,14 +235,12 @@ export default function UsersPage() {
       } else {
         toast.error(data.message || "Failed to fetch user details", {
           closeButton: true,
-          className: "!bg-transparent !text-foreground",
         });
       }
     } catch (error) {
       console.error("Error fetching user details:", error);
       toast.error("Failed to load user details", {
         closeButton: true,
-        className: "!bg-transparent !text-foreground",
       });
     } finally {
       setLoadingUser(false);
@@ -287,7 +283,7 @@ export default function UsersPage() {
       setCreateLoading(true);
       const res = await axios.post("/api/users", createForm, { withCredentials: true });
       if (res.data.success) {
-        toast.success("User created successfully", { closeButton: true, className: "!bg-transparent !text-foreground" });
+        toast.success("User created successfully", { closeButton: true });
         setCreateDialogOpen(false);
         setCreateForm({ username: "", email: "", password: "", roleId: "" });
         setCreateErrors({});
@@ -295,7 +291,7 @@ export default function UsersPage() {
       }
     } catch (error) {
       const msg = toApiError(error).response?.data?.message || "Failed to create user";
-      toast.error(msg, { closeButton: true, className: "!bg-transparent !text-foreground" });
+      toast.error(msg, { closeButton: true });
     } finally {
       setCreateLoading(false);
     }
@@ -307,7 +303,7 @@ export default function UsersPage() {
     const res = await deleteUser(userToDelete.id, transferInfo?.ownsWork ? transferTo : undefined);
     setDeleteLoading(false);
     if (res.success) {
-      toast.success(`${userToDelete.username} was deleted`, { closeButton: true, className: "!bg-transparent !text-foreground" });
+      toast.success(`${userToDelete.username} was deleted`, { closeButton: true });
       if (viewUser?.id === userToDelete.id) {
         setSheetOpen(false);
         setViewUser(null);
@@ -317,7 +313,7 @@ export default function UsersPage() {
       const page = users.length === 1 && pagination.currentPage > 1 ? pagination.currentPage - 1 : pagination.currentPage;
       fetchUsers(page);
     } else {
-      toast.error(res.message || "Failed to delete user", { closeButton: true, className: "!bg-transparent !text-foreground" });
+      toast.error(res.message || "Failed to delete user", { closeButton: true });
     }
   };
 
